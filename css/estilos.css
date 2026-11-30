@@ -34,3 +34,10 @@
     box-shadow: 0px 0px 5px 1px rgb(81, 17, 155);
     text-decoration: none;
 }
+.imagen_terminadas{
+    width: 50px;
+    object-fit: cover;
+}
+.lista_terminadas{
+    list-style-type: none;
+}
