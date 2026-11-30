@@ -4,11 +4,11 @@ $tareas_pendientes = "SELECT * FROM tareas WHERE estado=0";
 $res_tareas = mysqli_query($conexion, $tareas_pendientes);
 
 if (isset($_POST['completada'])) {
-    $id_tarea = $_POST['id_tarea'];
+    $id = $_POST['id'];
     $completado_por = $_POST['completado'];
 
-    if (!empty($id_tarea)) {
-        $sql = "UPDATE tareas SET estado = 1, completado = '$completado_por' WHERE id = '$id_tarea'";
+    if (!empty($id)) {
+        $sql = "UPDATE tareas SET estado = 1, completado = '$completado_por', fecha_final = NOW() WHERE id = '$id'";
         mysqli_query($conexion, $sql);
         header("Location: index.php");
         exit();
@@ -44,18 +44,16 @@ if (isset($_POST['completada'])) {
                 $sqlpasos = "SELECT * FROM pasos WHERE id_tareas = '" . $fila['id'] . "' ORDER BY orden ASC";
                 $res_pasos = mysqli_query($conexion, $sqlpasos);
                 while($paso = mysqli_fetch_assoc($res_pasos)) { ?> 
-                    <ol>
-                        <li> <?php echo $paso['orden']; ?></li>
-                        <li> <?php echo $paso['texto']; ?></li><br>
-                    </ol>
+                        <li> <?php echo $paso['orden']; ?><?php echo $paso['texto']; ?></li><br>
                  <?php } ?>
-                <form>
+                <form action="index.php" method="POST">
+                 <input type="hidden" name="id" value="<?php echo $fila['id']; ?>">
                  <label>completada por:</label><select name="completado">
                      <option value="Chloe"<?php if (($datos_tarea['completado'] ?? '') == 'Chloe') echo 'selected'; ?>>Chloe</option>
                      <option value="Shana" <?php if (($datos_tarea['completado'] ?? '') == 'Shana') echo 'selected'; ?>>Shana</option>
                      <option value="Profesional" <?php if (($datos_tarea['completado'] ?? '') == 'Profesional') echo 'selected'; ?>>Profesional</option>
                  </select>                      
-                 <button type="submit" name="completada">Guardar</button><br>
+                 <button type="submit" name="completada" >Guardar</button><br>
                 </form>
                 <a href="tareas.php?id=<?php echo $fila['id']; ?>">Editar</a><br>
            </details>

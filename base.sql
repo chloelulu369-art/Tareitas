@@ -6,9 +6,9 @@ CREATE TABLE IF NOT EXISTS tareas(
     prioridad                   ENUM('urgente', 'solucionar rapido', 'tranqui', 'plata') NOT NULL,
     descripcion                 VARCHAR(1000),
     imagen_url                  VARCHAR(555),
-    made                        ENUM('Chloe','Shana','profesional') NOT NULL,
-    asignado                    ENUM('Chloe','Shana','profesional') NOT NULL,
-    completado                  ENUM('Chloe','Shana','profesional') DEFAULT NULL,
+    made                        ENUM('Chloe','Shana','Profesional') NOT NULL,
+    asignado                    ENUM('Chloe','Shana','Profesional') NOT NULL,
+    completado                  ENUM('Chloe','Shana','Profesional') DEFAULT NULL,
     estado                      TINYINT(1) NOT NULL DEFAULT 0,
     fecha_creacion              DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL,
     fecha_final                 DATETIME DEFAULT NULL
