@@ -1,5 +1,7 @@
 <?php 
 include 'conexion.php';
+$tareas_pendientes = "SELECT * FROM tareas WHERE estado=1";
+$res_tareas = mysqli_query($conexion, $tareas_terminadas);
 ?>
 <!DOCTYPE html>
 <html lang="en">

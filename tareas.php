@@ -97,7 +97,7 @@ $id_tareas = isset($_GET['id']) ? $_GET['id'] : "";
             <option value="Shana" <?php if (($datos_tarea['asignado'] ?? '') == 'Shana') echo 'selected'; ?>>Shana</option>
             <option value="Profesional" <?php if (($datos_tarea['asignado'] ?? '') == 'Profesional') echo 'selected'; ?>>Profesional</option>
         </select>                       <br> 
-        <button type="submit" name="tarea" >Guardar tarea (es necesario guardar antes de hacer el paso a paso)</button>
+        <button class="btn_accion" type="submit" name="tarea" >Guardar tarea (es necesario guardar antes de hacer el paso a paso)</button>
     <h3>paso a paso</h3>
     </form>
     <ol>
@@ -113,10 +113,9 @@ $id_tareas = isset($_GET['id']) ? $_GET['id'] : "";
             <input type="hidden" name="id_tareas" value="<?php echo $id_tareas; ?>">
             <input type="number" name="orden" required>        
             <label>paso a paso:</label><input type="text" name="texto" required>     
-            <button type="submit" name="paso_a_paso">Guardar paso / sumar paso</button>
+            <button class="btn_accion" type="submit" name="paso_a_paso">Guardar paso / sumar paso</button>
     </form>
-        
-
+    <a class="btn_accion" href="index.php">Volver a la lista de tareas</a>
 </div>
 </body>
 </html>

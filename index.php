@@ -53,9 +53,9 @@ if (isset($_POST['completada'])) {
                      <option value="Shana" <?php if (($datos_tarea['completado'] ?? '') == 'Shana') echo 'selected'; ?>>Shana</option>
                      <option value="Profesional" <?php if (($datos_tarea['completado'] ?? '') == 'Profesional') echo 'selected'; ?>>Profesional</option>
                  </select>                      
-                 <button type="submit" name="completada" >Guardar</button><br>
+                 <button class="btn_accion" type="submit" name="completada" >Guardar</button><br>
                 </form>
-                <a href="tareas.php?id=<?php echo $fila['id']; ?>">Editar</a><br>
+                <a class="btn_accion" href="tareas.php?id=<?php echo $fila['id']; ?>">Editar</a><br>
            </details>
          <?php } ?>
 </body>
