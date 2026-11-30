@@ -2,6 +2,20 @@
 include 'conexion.php';
 $tareas_pendientes = "SELECT * FROM tareas WHERE estado=0";
 $res_tareas = mysqli_query($conexion, $tareas_pendientes);
+
+if (isset($_POST['completada'])) {
+    $id_tarea = $_POST['id_tarea'];
+    $completado_por = $_POST['completado'];
+
+    if (!empty($id_tarea)) {
+        $sql = "UPDATE tareas SET estado = 1, completado = '$completado_por' WHERE id = '$id_tarea'";
+        mysqli_query($conexion, $sql);
+        header("Location: index.php");
+        exit();
+    } else {
+        print "Error: ID de tarea no proporcionado.";
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -30,14 +44,21 @@ $res_tareas = mysqli_query($conexion, $tareas_pendientes);
                 $sqlpasos = "SELECT * FROM pasos WHERE id_tareas = '" . $fila['id'] . "' ORDER BY orden ASC";
                 $res_pasos = mysqli_query($conexion, $sqlpasos);
                 while($paso = mysqli_fetch_assoc($res_pasos)) { ?> 
-                    <li> <?php echo $paso['orden']; ?></li>
-                    <li> <?php echo $paso['texto']; ?></li><br>
+                    <ol>
+                        <li> <?php echo $paso['orden']; ?></li>
+                        <li> <?php echo $paso['texto']; ?></li><br>
+                    </ol>
                  <?php } ?>
                 <form>
-                <button type="submit" name="tarea">Guardar</button><br>
+                 <label>completada por:</label><select name="completado">
+                     <option value="Chloe"<?php if (($datos_tarea['completado'] ?? '') == 'Chloe') echo 'selected'; ?>>Chloe</option>
+                     <option value="Shana" <?php if (($datos_tarea['completado'] ?? '') == 'Shana') echo 'selected'; ?>>Shana</option>
+                     <option value="Profesional" <?php if (($datos_tarea['completado'] ?? '') == 'Profesional') echo 'selected'; ?>>Profesional</option>
+                 </select>                      
+                 <button type="submit" name="completada">Guardar</button><br>
                 </form>
+                <a href="tareas.php?id=<?php echo $fila['id']; ?>">Editar</a><br>
            </details>
-           <button type="" name="editar_tarea">Editar</button><br>
          <?php } ?>
-</body
+</body>
 </html>
