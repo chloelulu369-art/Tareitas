@@ -33,16 +33,14 @@ $id_tareas = isset($_GET['id']) ? $_GET['id'] : "";
         $asignado = $_POST['asignado'];
 
         if (empty($id)){
-        $sql = "INSERT INTO tareas (nombre, prioridad, descripcion, imagen_url, made, asignado, completado) VALUES ('$nombre', '$prioridad', '$descripcion', '$imagen_url', '$made', '$asignado', 0)";
-        mysqli_query($conexion, $sql) or die("Error MySQL: " . mysqli_error($conexion));
-        $id = mysqli_insert_id($conexion);
+            $sql = "INSERT INTO tareas (nombre, prioridad, descripcion, imagen_url, made, asignado, estado) VALUES ('$nombre', '$prioridad', '$descripcion', '$imagen_url', '$made', '$asignado', 0)";
+            mysqli_query($conexion, $sql);
+            $id = mysqli_insert_id($conexion);
         }
         else{
-        $sql = "UPDATE tareas SET nombre = '$nombre', prioridad = '$prioridad', descripcion = '$descripcion', imagen_url = '$imagen_url', made = '$made', asignado = '$asignado' WHERE id = '$id'";
-        mysqli_query($conexion, $sql);
+            $sql = "UPDATE tareas SET nombre = '$nombre', prioridad = '$prioridad', descripcion = '$descripcion', imagen_url = '$imagen_url', made = '$made', asignado = '$asignado' WHERE id = '$id'";
+            mysqli_query($conexion, $sql);
         }
-        mysqli_query($conexion, $sql) or die("Error MySQL: " . mysqli_error($conexion));
-
         header("Location: tareas.php?id=" . $id);
         exit();
     }
@@ -86,12 +84,12 @@ $id_tareas = isset($_GET['id']) ? $_GET['id'] : "";
         <label>echo por:</label><select name="made">
             <option value="Chloe"<?php if (($datos_tarea['made'] ?? '') == 'Chloe') echo 'selected'; ?>>Chloe</option>
             <option value="Shana" <?php if (($datos_tarea['made'] ?? '') == 'Shana') echo 'selected'; ?>>Shana</option>
-            <option value="Profesional" <?php if (($datos_tarea['made'] ?? '') == 'Profesional') echo 'selected'; ?>>profesional</option>
+            <option value="Profesional" <?php if (($datos_tarea['made'] ?? '') == 'Profesional') echo 'selected'; ?>>Profesional</option>
         </select>                        <br> 
         <label>asignada a:</label><select name="asignado">
             <option value="Chloe"<?php if (($datos_tarea['asignado'] ?? '') == 'Chloe') echo 'selected'; ?>>Chloe</option>
             <option value="Shana" <?php if (($datos_tarea['asignado'] ?? '') == 'Shana') echo 'selected'; ?>>Shana</option>
-            <option value="Profesional" <?php if (($datos_tarea['asignado'] ?? '') == 'Profesional') echo 'selected'; ?>>profesional</option>
+            <option value="Profesional" <?php if (($datos_tarea['asignado'] ?? '') == 'Profesional') echo 'selected'; ?>>Profesional</option>
         </select>                       <br> 
         <button type="submit" name="tarea" >Guardar tarea (es necesario guardar antes de hacer el paso a paso)</button>
 
