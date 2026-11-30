@@ -68,15 +68,16 @@ $id_tareas = isset($_GET['id']) ? $_GET['id'] : "";
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-<div>
     <?php include 'header.php'; ?>
-    <h1> <?php if (!empty($datos_tarea)){echo "Editando"; }
+<div>
+    <h1 class="titulo"> 
+        <?php if (!empty($datos_tarea)){echo "Editando"; }
         else{ echo "Creando"; }?>
         Tarea : 
         <?php if (!empty($datos_tarea)){echo $datos_tarea['nombre']; }
         else{ echo "NUEVA"; }?>
     </h1>
-    <form action="tareas.php" method="POST">
+    <form class="formulario_tareas" action="tareas.php" method="POST">
         <input type="hidden" name="id" value="<?php echo $id_tareas; ?>">               
         <label>Nombre de la tarea:</label><input type="text" name="nombre" value="<?php echo $datos_tarea['nombre'] ?? ''; ?>" required>  <br>                    
         <label>prioridad:</label><select name="prioridad">
@@ -98,24 +99,27 @@ $id_tareas = isset($_GET['id']) ? $_GET['id'] : "";
             <option value="Profesional" <?php if (($datos_tarea['asignado'] ?? '') == 'Profesional') echo 'selected'; ?>>Profesional</option>
         </select>                       <br> 
         <button class="btn_accion" type="submit" name="tarea" >Guardar tarea (es necesario guardar antes de hacer el paso a paso)</button>
-    <h3>paso a paso</h3>
-    </form>
-    <ol>
-        <?php 
-        if ($res_pasos) {
-            while ($paso = mysqli_fetch_assoc($res_pasos)) {
-                echo "<li>Paso " . $paso['orden'] . ": " . $paso['texto'] . "</li>";
+    </form></br>
+    <ul class="formulario_tareas">
+        <h3>paso a paso</h3>
+        <p>pasos cargados:</p>
+        <ol>
+            <?php 
+            if ($res_pasos) {
+                while ($paso = mysqli_fetch_assoc($res_pasos)) {
+                    echo "<li>Paso " . $paso['orden'] . ": " . $paso['texto'] . "</li>";
+                }
             }
-        }
-        ?>
-    </ol>
-    <form action="tareas.php" method="POST">
-            <input type="hidden" name="id_tareas" value="<?php echo $id_tareas; ?>">
-            <input type="number" name="orden" required>        
-            <label>paso a paso:</label><input type="text" name="texto" required>     
-            <button class="btn_accion" type="submit" name="paso_a_paso">Guardar paso / sumar paso</button>
-    </form>
-    <a class="btn_accion" href="index.php">Volver a la lista de tareas</a>
+            ?>
+        </ol>
+        <form action="tareas.php" method="POST">
+                <input type="hidden" name="id_tareas" value="<?php echo $id_tareas; ?>">
+                <input type="number" name="orden" required>        
+                <label>paso a paso:</label><input type="text" name="texto" required>     
+                <button class="btn_accion" type="submit" name="paso_a_paso">Guardar paso / sumar paso</button>
+        </form>
+        <a class="btn_accion" href="index.php">Volver a la lista de tareas</a>
+    </ul>
 </div>
 </body>
 </html>

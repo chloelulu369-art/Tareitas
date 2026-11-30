@@ -36,8 +36,14 @@
 }
 .imagen_terminadas{
     width: 50px;
+    height: 50px;
     object-fit: cover;
+    float: right;
+    margin: 10px;
 }
 .lista_terminadas{
+    list-style-type: none;
+}
+.formulario_tareas{
     list-style-type: none;
 }
