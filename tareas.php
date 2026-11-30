@@ -70,6 +70,12 @@ $id_tareas = isset($_GET['id']) ? $_GET['id'] : "";
 <body>
 <div>
     <?php include 'header.php'; ?>
+    <h1> <?php if (!empty($datos_tarea)){echo "Editando"; }
+        else{ echo "Creando"; }?>
+        Tarea : 
+        <?php if (!empty($datos_tarea)){echo $datos_tarea['nombre']; }
+        else{ echo "NUEVA"; }?>
+    </h1>
     <form action="tareas.php" method="POST">
         <input type="hidden" name="id" value="<?php echo $id_tareas; ?>">               
         <label>Nombre de la tarea:</label><input type="text" name="nombre" value="<?php echo $datos_tarea['nombre'] ?? ''; ?>" required>  <br>                    
@@ -92,7 +98,7 @@ $id_tareas = isset($_GET['id']) ? $_GET['id'] : "";
             <option value="Profesional" <?php if (($datos_tarea['asignado'] ?? '') == 'Profesional') echo 'selected'; ?>>Profesional</option>
         </select>                       <br> 
         <button type="submit" name="tarea" >Guardar tarea (es necesario guardar antes de hacer el paso a paso)</button>
-
+    <h3>paso a paso</h3>
     </form>
     <ol>
         <?php 
